@@ -43,6 +43,25 @@ Create a Python virtual environment and run
   pip install ocp-vscode
 ```
 
+To install the latest non-released version you can run instead:
+
+```
+  pip install git+https://github.com/gumyr/build123d
+  pip install git+https://github.com/bernhard-42/vscode-ocp-cad-viewer
+```
+
+When running vscode-ocp-cad-viewer from github you need to provide three-cad-viewer:
+
+```
+  cd /tmp
+  git clone https://github.com/bernhard-42/vscode-ocp-cad-viewer
+  cd vscode-ocp-cad-viewer
+  yarn
+  cp node_modules/three-cad-viewer/dist/three-cad-viewer.esm.js ~/.virtualenvs/build123d/lib/python3.12/site-packages/ocp_vscode/static/js
+  mkdir ~/.virtualenvs/build123d/lib/python3.12/site-packages/ocp_vscode/static/css
+  cp node_modules/three-cad-viewer/dist/three-cad-viewer.css ~/.virtualenvs/build123d/lib/python3.12/site-packages/ocp_vscode/static/css
+```
+
 Copy wrapper scripts to a directory within your PATH, for example:
 
 ```
