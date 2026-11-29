@@ -65,7 +65,7 @@ When running vscode-ocp-cad-viewer from github you need to provide three-cad-vie
 Copy wrapper scripts to a directory within your PATH, for example:
 
 ```
-  sudo co tools/wrapper* /usr/local/bin/
+  sudo cp tools/wrapper* /usr/local/bin/
 ```
 
 These scripts assume that your Python virtual environment is under ~/.virtualenvs/build123d If you have a different location for your virtual environment you have to adapt wrapper_start.sh
