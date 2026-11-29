@@ -1,6 +1,6 @@
 # ocp-cad-wrapper
 
-This repo describes my setup how to use vi with build123d and how to visualize results with ocp-vscode.
+This repo describes my setup how to use vi with build123d and how to visualize results with ocp-viewer.
 
 We install the vim plugins vim-slime and vim-slime-cells that allows to send text cells from vim to an external REPL (Read-Eval-Print Loop). We use iPython installed in a python virtual environment that also has build123d installed.
 
@@ -36,30 +36,19 @@ We also configure vim commands with
   nmap <C-c><c-Up> <Plug>SlimeCellsPrev
 ```
 
-Create a Python virtual environment and run
+Create a Python virtual environment and install the required modules
 
 ```
-  pip install build123d
-  pip install ocp-vscode
+  uv venv --python 3.14 ~/.venv/build123d
+  source ~/.venv/build123d/bin/activate
+  uv pip install build123d ocp-viewer
 ```
 
 To install the latest non-released version you can run instead:
 
 ```
-  pip install git+https://github.com/gumyr/build123d
-  pip install git+https://github.com/bernhard-42/vscode-ocp-cad-viewer
-```
-
-When running vscode-ocp-cad-viewer from github you need to provide three-cad-viewer:
-
-```
-  cd /tmp
-  git clone https://github.com/bernhard-42/vscode-ocp-cad-viewer
-  cd vscode-ocp-cad-viewer
-  yarn
-  cp node_modules/three-cad-viewer/dist/three-cad-viewer.esm.js ~/.virtualenvs/build123d/lib/python3.12/site-packages/ocp_vscode/static/js
-  mkdir ~/.virtualenvs/build123d/lib/python3.12/site-packages/ocp_vscode/static/css
-  cp node_modules/three-cad-viewer/dist/three-cad-viewer.css ~/.virtualenvs/build123d/lib/python3.12/site-packages/ocp_vscode/static/css
+  uv pip install git+https://github.com/gumyr/build123d
+  uv pip install git+https://github.com/bernhard-42/vscode-ocp-cad-viewer
 ```
 
 Copy wrapper scripts to a directory within your PATH, for example:
@@ -68,7 +57,7 @@ Copy wrapper scripts to a directory within your PATH, for example:
   sudo cp tools/wrapper* /usr/local/bin/
 ```
 
-These scripts assume that your Python virtual environment is under ~/.virtualenvs/build123d If you have a different location for your virtual environment you have to adapt wrapper_start.sh
+These scripts assume that your Python virtual environment is under ~/.venv/build123d If you have a different location for your virtual environment you have to adapt wrapper_start.sh
 
 ## Run
 
@@ -80,11 +69,10 @@ cd to the directory where your build123d script is and run
 
 This will run a screen session in the background with the name ocp and several processes started:
 
-- ocp-vscode in stand-alone mode
-- a session that opens a browser window to the ocp-vscode server
+- ocp-viewer
 - the iPython session
 
-You can now open the build123d source code and send the content of the cells to the iPython server and see the results in the ocp-vscode viewer.
+You can now open the build123d source code and send the content of the cells to the iPython server and see the results in the ocp-viewer viewer.
 
 To bring down the work environment issue
 
